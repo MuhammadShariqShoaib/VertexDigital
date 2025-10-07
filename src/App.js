@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { Link } from 'react-scroll';
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
+import { Link } from "react-scroll";
 import {
   Code2,
   Smartphone,
@@ -16,115 +16,142 @@ import {
   Linkedin,
   Instagram,
   Menu,
-  X
-} from 'lucide-react';
+  X,
+} from "lucide-react";
 
 function App() {
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const scrollRef = useRef(null);
+
+  // Auto-center selected card on mobile
+  useEffect(() => {
+    if (scrollRef.current) {
+      const container = scrollRef.current;
+      const selectedCard = container.children[selectedIndex];
+      if (selectedCard) {
+        container.scrollTo({
+          left:
+            selectedCard.offsetLeft -
+            container.offsetWidth / 2 +
+            selectedCard.offsetWidth / 2,
+          behavior: "smooth",
+        });
+      }
+    }
+  }, [selectedIndex]);
+
+  const handleSelect = (index) => setSelectedIndex(index);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   useEffect(() => {
     const handleScroll = () => {
       setShowBackToTop(window.scrollY > 500);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'services', label: 'Services' },
-    { id: 'portfolio', label: 'Portfolio' },
-    { id: 'team', label: 'Team' },
-    { id: 'contact', label: 'Contact' }
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "services", label: "Services" },
+    { id: "portfolio", label: "Portfolio" },
+    { id: "team", label: "Team" },
+    { id: "contact", label: "Contact" },
   ];
 
   const services = [
     {
       icon: Code2,
-      title: 'Web Development',
-      description: 'Full-stack solutions with MERN & Next.js for scalable web applications'
+      title: "Web Development",
+      description:
+        "Full-stack solutions with MERN & Next.js for scalable web applications",
     },
     {
       icon: Smartphone,
-      title: 'Mobile Apps',
-      description: 'Cross-platform mobile applications built with Flutter'
+      title: "Mobile Apps",
+      description: "Cross-platform mobile applications built with Flutter",
     },
     {
       icon: Palette,
-      title: 'UI/UX Design',
-      description: 'Beautiful, intuitive interfaces that users love'
+      title: "UI/UX Design",
+      description: "Beautiful, intuitive interfaces that users love",
     },
     {
       icon: Video,
-      title: 'Video Editing',
-      description: 'Professional video production and post-production services'
-    }
+      title: "Video Editing",
+      description: "Professional video production and post-production services",
+    },
   ];
 
   const portfolio = [
     {
-      title: 'E-Commerce Platform',
-      description: 'Modern shopping experience with real-time inventory',
-      image: 'https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=600'
+      title: "E-Commerce Platform",
+      description: "Modern shopping experience with real-time inventory",
+      image:
+        "https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=600",
     },
     {
-      title: 'Healthcare App',
-      description: 'Patient management system with telemedicine features',
-      image: 'https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=600'
+      title: "Healthcare App",
+      description: "Patient management system with telemedicine features",
+      image:
+        "https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=600",
     },
     {
-      title: 'Financial Dashboard',
-      description: 'Real-time analytics and reporting for fintech',
-      image: 'https://images.pexels.com/photos/7567443/pexels-photo-7567443.jpeg?auto=compress&cs=tinysrgb&w=600'
+      title: "Financial Dashboard",
+      description: "Real-time analytics and reporting for fintech",
+      image:
+        "https://images.pexels.com/photos/7567443/pexels-photo-7567443.jpeg?auto=compress&cs=tinysrgb&w=600",
     },
     {
-      title: 'Social Media Platform',
-      description: 'Connect and engage with modern social features',
-      image: 'https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg?auto=compress&cs=tinysrgb&w=600'
+      title: "Social Media Platform",
+      description: "Connect and engage with modern social features",
+      image:
+        "https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg?auto=compress&cs=tinysrgb&w=600",
     },
     {
-      title: 'Learning Management',
-      description: 'Interactive education platform with live classes',
-      image: 'https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=600'
+      title: "Learning Management",
+      description: "Interactive education platform with live classes",
+      image:
+        "https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=600",
     },
     {
-      title: 'Real Estate Portal',
-      description: 'Property listings with virtual tours and AI matching',
-      image: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=600'
-    }
+      title: "Real Estate Portal",
+      description: "Property listings with virtual tours and AI matching",
+      image:
+        "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=600",
+    },
   ];
 
   const team = [
     {
-      name: 'Muhammad Sami ',
-      role: 'CEO & Founder',
-      image: '/sami.png'
+      name: "Muhammad Sami ",
+      role: "CEO & Founder",
+      image: "/sami.png",
     },
     {
-      name: 'Muhammad Adeel Sarwar',
-      role: 'Senior Developer',
-      image: '/adeel.jpg'
+      name: "Muhammad Adeel Sarwar",
+      role: "Senior Developer",
+      image: "/adeel.jpg",
     },
     {
-      name: 'Muhammad Shariq Shoaib',
-      role: 'Senior Developer',
-      image: 'shariq.jpeg'
+      name: "Muhammad Shariq Shoaib",
+      role: "Senior Developer",
+      image: "shariq.jpeg",
     },
-   
   ];
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -157,8 +184,8 @@ function App() {
                   onSetActive={() => setActiveSection(link.id)}
                   className={`cursor-pointer transition-colors ${
                     activeSection === link.id
-                      ? 'text-indigo-400'
-                      : 'text-gray-300 hover:text-white'
+                      ? "text-indigo-400"
+                      : "text-gray-300 hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -201,7 +228,10 @@ function App() {
         )}
       </nav>
 
-      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+      <section
+        id="home"
+        className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16"
+      >
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-pink-500/20 animate-gradient" />
         <div className="absolute inset-0">
           {[...Array(50)].map((_, i) => (
@@ -212,16 +242,16 @@ function App() {
                 width: Math.random() * 3 + 1,
                 height: Math.random() * 3 + 1,
                 left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`
+                top: `${Math.random() * 100}%`,
               }}
               animate={{
                 y: [0, -30, 0],
-                opacity: [0.2, 0.5, 0.2]
+                opacity: [0.2, 0.5, 0.2],
               }}
               transition={{
                 duration: Math.random() * 3 + 2,
                 repeat: Infinity,
-                ease: 'easeInOut'
+                ease: "easeInOut",
               }}
             />
           ))}
@@ -252,7 +282,8 @@ function App() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-lg text-gray-400 mb-12 max-w-2xl mx-auto"
           >
-            We build cutting-edge software solutions that transform businesses and create exceptional digital experiences
+            We build cutting-edge software solutions that transform businesses
+            and create exceptional digital experiences
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -267,7 +298,10 @@ function App() {
               className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-purple-500 px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg hover:shadow-indigo-500/50 transition-all cursor-pointer group"
             >
               Explore Our Work
-              <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
+              <ArrowRight
+                className="group-hover:translate-x-1 transition-transform"
+                size={20}
+              />
             </Link>
           </motion.div>
         </div>
@@ -283,13 +317,21 @@ function App() {
               viewport={{ once: true }}
             >
               <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                About <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Vertex</span>
+                About{" "}
+                <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                  Vertex
+                </span>
               </h2>
               <p className="text-gray-300 text-lg mb-6">
-                Vertex Technology is a creative software agency specializing in web, mobile, and digital product development. We help businesses grow with scalable technology solutions and beautiful design.
+                Vertex Technology is a creative software agency specializing in
+                web, mobile, and digital product development. We help businesses
+                grow with scalable technology solutions and beautiful design.
               </p>
               <p className="text-gray-400 mb-8">
-                Our team of expert developers, designers, and strategists work together to deliver innovative solutions that drive real business results. From concept to deployment, we're with you every step of the way.
+                Our team of expert developers, designers, and strategists work
+                together to deliver innovative solutions that drive real
+                business results. From concept to deployment, we're with you
+                every step of the way.
               </p>
             </motion.div>
 
@@ -301,9 +343,9 @@ function App() {
               className="grid grid-cols-3 gap-6"
             >
               {[
-                { icon: Briefcase, value: '150+', label: 'Projects' },
-                { icon: Users, value: '80+', label: 'Clients' },
-                { icon: Calendar, value: '5+', label: 'Years' }
+                { icon: Briefcase, value: "150+", label: "Projects" },
+                { icon: Users, value: "80+", label: "Clients" },
+                { icon: Calendar, value: "5+", label: "Years" },
               ].map((stat, index) => (
                 <motion.div
                   key={index}
@@ -313,7 +355,10 @@ function App() {
                   viewport={{ once: true }}
                   className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center"
                 >
-                  <stat.icon className="mx-auto mb-4 text-indigo-400" size={32} />
+                  <stat.icon
+                    className="mx-auto mb-4 text-indigo-400"
+                    size={32}
+                  />
                   <div className="text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
                     {stat.value}
                   </div>
@@ -325,7 +370,10 @@ function App() {
         </div>
       </section>
 
-      <section id="services" className="py-24 px-4 bg-gradient-to-b from-transparent via-indigo-500/5 to-transparent">
+      <section
+        id="services"
+        className="py-24 px-4 bg-gradient-to-b from-transparent via-indigo-500/5 to-transparent"
+      >
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -335,7 +383,10 @@ function App() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Our <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Services</span>
+              Our{" "}
+              <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                Services
+              </span>
             </h2>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
               Comprehensive digital solutions tailored to your business needs
@@ -353,7 +404,10 @@ function App() {
                 whileHover={{ scale: 1.05, y: -5 }}
                 className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:border-indigo-500/50 transition-all cursor-pointer group"
               >
-                <service.icon className="mb-4 text-indigo-400 group-hover:text-purple-400 transition-colors" size={40} />
+                <service.icon
+                  className="mb-4 text-indigo-400 group-hover:text-purple-400 transition-colors"
+                  size={40}
+                />
                 <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
                 <p className="text-gray-400">{service.description}</p>
               </motion.div>
@@ -364,6 +418,7 @@ function App() {
 
       <section id="portfolio" className="py-24 px-4">
         <div className="max-w-7xl mx-auto">
+          {/* Heading */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -372,23 +427,31 @@ function App() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Our <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Portfolio</span>
+              Our{" "}
+              <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                Portfolio
+              </span>
             </h2>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
               Showcasing our best work and successful projects
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Slider */}
+          <div
+            className="flex overflow-x-auto snap-x snap-mandatory gap-8 px-1 scrollbar-hide"
+            style={{
+              scrollBehavior: "smooth",
+            }}
+          >
             {portfolio.map((project, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                className="snap-center flex-shrink-0 w-[85%] md:w-[30%] group cursor-pointer"
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                className="group cursor-pointer"
               >
                 <div className="relative overflow-hidden rounded-2xl mb-4">
                   <img
@@ -412,8 +475,11 @@ function App() {
         </div>
       </section>
 
-      <section id="team" className="py-24 px-4 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent">
+      <section id="team"
+        className="py-24 px-4 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent"
+      >
         <div className="max-w-7xl mx-auto">
+          {/* Heading */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -422,35 +488,76 @@ function App() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Meet Our <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Team</span>
+              Meet Our{" "}
+              <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                Team
+              </span>
             </h2>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
               Talented individuals dedicated to bringing your vision to life
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {team.map((member, index) => (
+          {/* Slider */}
+          <div
+            ref={scrollRef}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-8 scrollbar-hide justify-start md:justify-center"
+          >
+            {team.map((member, index) => {
+              const isSelected = index === selectedIndex;
+              return (
+                <motion.div
+                  key={index}
+                  layout
+                  onClick={() => handleSelect(index)}
+                  className={`snap-center flex-shrink-0 text-center cursor-pointer transition-all duration-500 
+                ${isSelected ? "scale-110" : "scale-90 opacity-80"} 
+                w-[85%] md:w-1/3`}
+                >
+                  <motion.div
+                    layout
+                    className={`relative mb-4 mx-auto w-48 h-48 rounded-full overflow-hidden border-4 
+                    ${
+                      isSelected ? "border-indigo-500" : "border-indigo-500/20"
+                    } 
+                    transition-all`}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </motion.div>
+
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Selected Member Details */}
+          <div className="mt-12 flex justify-center">
+            <AnimatePresence mode="wait">
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                className="text-center group"
+                key={selectedIndex}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 20, scale: 0.95 }}
+                transition={{ duration: 0.5 }}
+                className="max-w-2xl text-center px-4"
               >
-                <div className="relative mb-4 mx-auto w-48 h-48 rounded-full overflow-hidden border-4 border-indigo-500/20 group-hover:border-indigo-500 transition-all">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold mb-1">{member.name}</h3>
-                <p className="text-indigo-400">{member.role}</p>
+                <h3 className="text-2xl font-bold mb-2">
+                  {team[selectedIndex].name}
+                </h3>
+                <p className="text-indigo-400 mb-4">
+                  {team[selectedIndex].role}
+                </p>
+                <p className="text-gray-300">
+                  {team[selectedIndex].bio ||
+                    "This team member is a key contributor to our success. Their expertise and passion drive our projects forward."}
+                </p>
               </motion.div>
-            ))}
+            </AnimatePresence>
           </div>
         </div>
       </section>
@@ -465,7 +572,10 @@ function App() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Get In <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Touch</span>
+              Get In{" "}
+              <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                Touch
+              </span>
             </h2>
             <p className="text-gray-400 text-lg">
               Ready to start your next project? Let's talk!
@@ -480,7 +590,7 @@ function App() {
             className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 mb-12"
             onSubmit={(e) => {
               e.preventDefault();
-              alert('Form submitted! (This is a demo)');
+              alert("Form submitted! (This is a demo)");
             }}
           >
             <div className="grid md:grid-cols-2 gap-6 mb-6">
@@ -524,9 +634,9 @@ function App() {
             <p className="text-gray-400 mb-6">Follow us on social media</p>
             <div className="flex justify-center gap-6">
               {[
-                { icon: Linkedin, href: '#' },
-                { icon: Github, href: '#' },
-                { icon: Instagram, href: '#' }
+                { icon: Linkedin, href: "#" },
+                { icon: Github, href: "#" },
+                { icon: Instagram, href: "#" },
               ].map((social, index) => (
                 <motion.a
                   key={index}
