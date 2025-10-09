@@ -2,53 +2,61 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 
 const team = [
-    {
-      name: "Muhammad Sami ",
-      role: "CEO & Founder",
-      image: "/sami.png",
-      bio: "Sami crafts beautiful, intuitive designs loved by users.",
-    },
-    {
-      name: "Muhammad Adeel Sarwar",
-      role: "Senior Developer",
-      image: "/adeel.jpg",
-      bio: "Adeel architects efficient and scalable backend systems.",
-    },
-    {
-      name: "Muhammad Shariq Shoaib",
-      role: "Senior Developer",
-      image: "shariq.jpeg",
-      bio: "Shariq builds seamless interfaces and ensures great user experiences.",
-    },
-    {
-      name: "Sardar Noor",
-      role: "DevOps",
-      image: "sardar.jpg",
-      bio: "Ensures seamless integration, deployment, and scalability by bridging development and operations.",
-    },
-  ];
+  {
+    name: "Muhammad Sami",
+    role: "CEO & Founder",
+    image: "/sami.png",
+    bio: "Sami crafts beautiful, intuitive designs loved by users.",
+  },
+  {
+    name: "Muhammad Adeel Sarwar",
+    role: "Senior Backend Engineer",
+    image: "/adeel.jpg",
+    bio: "Adeel architects efficient and scalable backend systems.",
+  },
+  {
+    name: "Muhammad Shariq Shoaib",
+    role: "Senior Full-Stack Developer",
+    image: "shariq.jpeg",
+    bio: "Shariq builds seamless interfaces and ensures great user experiences.",
+  },
+  {
+    name: "Sardar Noor",
+    role: "DevOps Engineer",
+    image: "sardar.jpg",
+    bio: "Ensures seamless integration, deployment, and scalability by bridging development and operations.",
+  },
+];
 
 export default function TeamSection() {
   const scrollRef = useRef(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  // Detect which member is currently centered during scroll
   const handleScroll = () => {
-    const scrollLeft = scrollRef.current.scrollLeft;
-    const containerWidth = scrollRef.current.offsetWidth;
-    const newIndex = Math.round(scrollLeft / containerWidth);
-    setSelectedIndex(newIndex % team.length);
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const scrollLeft = container.scrollLeft;
+    const containerWidth = container.offsetWidth;
+
+    // Only for mobile
+    if (window.innerWidth < 768) {
+      const newIndex = Math.round(scrollLeft / containerWidth);
+      setSelectedIndex(newIndex % team.length);
+    }
   };
 
-  // Infinite scroll loop effect
-    useEffect(() => {
-      const container = scrollRef.current;
-      const totalWidth = container.scrollWidth;
-      const visibleWidth = container.offsetWidth;
-      if (container.scrollLeft + visibleWidth >= totalWidth) {
-        container.scrollLeft = 0;
-      }
-    }, [selectedIndex]);
+  // Mobile infinite scroll loop
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container || window.innerWidth >= 768) return;
+
+    const totalWidth = container.scrollWidth;
+    const visibleWidth = container.offsetWidth;
+    if (container.scrollLeft + visibleWidth >= totalWidth) {
+      container.scrollLeft = 0;
+    }
+  }, [selectedIndex]);
 
   return (
     <section
@@ -75,32 +83,34 @@ export default function TeamSection() {
           </p>
         </motion.div>
 
-        {/* Mobile Swipe Slider */}
+        {/* Team Row / Mobile Slider */}
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide scroll-smooth"
+          className="flex overflow-x-auto md:overflow-x-hidden snap-x snap-mandatory scrollbar-hide scroll-smooth md:justify-center md:gap-8"
         >
           {team.map((member, index) => (
             <div
               key={index}
-              className="snap-center flex-shrink-0 w-full md:w-1/3 flex justify-center"
+              className="snap-center flex-shrink-0 w-full md:w-auto flex justify-center mb-6 md:mb-0"
             >
               <div className="text-center px-4">
-                <div className="relative mb-4 mx-auto w-48 h-48 rounded-full overflow-hidden border-4 border-indigo-500/40">
+                <div className="relative mb-4 mx-auto w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-indigo-500/40">
                   <img
                     src={member.image}
                     alt={member.name}
                     className="w-full h-full object-cover"
                   />
                 </div>
+                <h3 className="text-lg md:text-xl font-bold">{member.name}</h3>
+                <p className="text-indigo-400 text-sm">{member.role}</p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Selected Member Details */}
-        <div className="mt-8 flex justify-center">
+        {/* Mobile: Selected Member Bio */}
+        <div className="mt-8 flex justify-center md:hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedIndex}
@@ -113,12 +123,8 @@ export default function TeamSection() {
               <h3 className="text-2xl font-bold mb-2">
                 {team[selectedIndex].name}
               </h3>
-              <p className="text-indigo-400 mb-4">
-                {team[selectedIndex].role}
-              </p>
-              <p className="text-gray-300">
-                {team[selectedIndex].bio}
-              </p>
+              <p className="text-indigo-400 mb-4">{team[selectedIndex].role}</p>
+              <p className="text-gray-300">{team[selectedIndex].bio}</p>
             </motion.div>
           </AnimatePresence>
         </div>
