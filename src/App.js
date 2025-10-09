@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Link } from "react-scroll";
 import {
   Code2,
@@ -11,39 +11,16 @@ import {
   Users,
   Briefcase,
   Calendar,
-  Mail,
-  Github,
-  Linkedin,
-  Instagram,
   Menu,
   X,
 } from "lucide-react";
+import TeamSection from "./teamSection";
+import ContactSection from "./contactSection";
 
 function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const scrollRef = useRef(null);
-
-  // Auto-center selected card on mobile
-  useEffect(() => {
-    if (scrollRef.current) {
-      const container = scrollRef.current;
-      const selectedCard = container.children[selectedIndex];
-      if (selectedCard) {
-        container.scrollTo({
-          left:
-            selectedCard.offsetLeft -
-            container.offsetWidth / 2 +
-            selectedCard.offsetWidth / 2,
-          behavior: "smooth",
-        });
-      }
-    }
-  }, [selectedIndex]);
-
-  const handleSelect = (index) => setSelectedIndex(index);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -129,24 +106,6 @@ function App() {
       description: "Property listings with virtual tours and AI matching",
       image:
         "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=600",
-    },
-  ];
-
-  const team = [
-    {
-      name: "Muhammad Sami ",
-      role: "CEO & Founder",
-      image: "/sami.png",
-    },
-    {
-      name: "Muhammad Adeel Sarwar",
-      role: "Senior Developer",
-      image: "/adeel.jpg",
-    },
-    {
-      name: "Muhammad Shariq Shoaib",
-      role: "Senior Developer",
-      image: "shariq.jpeg",
     },
   ];
 
@@ -475,182 +434,9 @@ function App() {
         </div>
       </section>
 
-      <section id="team"
-        className="py-24 px-4 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent"
-      >
-        <div className="max-w-7xl mx-auto">
-          {/* Heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Meet Our{" "}
-              <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
-                Team
-              </span>
-            </h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Talented individuals dedicated to bringing your vision to life
-            </p>
-          </motion.div>
+      <TeamSection/>
 
-          {/* Slider */}
-          <div
-            ref={scrollRef}
-            className="flex overflow-x-auto snap-x snap-mandatory gap-8 scrollbar-hide justify-start md:justify-center"
-          >
-            {team.map((member, index) => {
-              const isSelected = index === selectedIndex;
-              return (
-                <motion.div
-                  key={index}
-                  layout
-                  onClick={() => handleSelect(index)}
-                  className={`snap-center flex-shrink-0 text-center cursor-pointer transition-all duration-500 
-                ${isSelected ? "scale-110" : "scale-90 opacity-80"} 
-                w-[85%] md:w-1/3`}
-                >
-                  <motion.div
-                    layout
-                    className={`relative mb-4 mx-auto w-48 h-48 rounded-full overflow-hidden border-4 
-                    ${
-                      isSelected ? "border-indigo-500" : "border-indigo-500/20"
-                    } 
-                    transition-all`}
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                  </motion.div>
-
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Selected Member Details */}
-          <div className="mt-12 flex justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedIndex}
-                initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 20, scale: 0.95 }}
-                transition={{ duration: 0.5 }}
-                className="max-w-2xl text-center px-4"
-              >
-                <h3 className="text-2xl font-bold mb-2">
-                  {team[selectedIndex].name}
-                </h3>
-                <p className="text-indigo-400 mb-4">
-                  {team[selectedIndex].role}
-                </p>
-                <p className="text-gray-300">
-                  {team[selectedIndex].bio ||
-                    "This team member is a key contributor to our success. Their expertise and passion drive our projects forward."}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="py-24 px-4">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Get In{" "}
-              <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
-                Touch
-              </span>
-            </h2>
-            <p className="text-gray-400 text-lg">
-              Ready to start your next project? Let's talk!
-            </p>
-          </motion.div>
-
-          <motion.form
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 mb-12"
-            onSubmit={(e) => {
-              e.preventDefault();
-              alert("Form submitted! (This is a demo)");
-            }}
-          >
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <input
-                type="text"
-                placeholder="Your Name"
-                className="bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors"
-                required
-              />
-              <input
-                type="email"
-                placeholder="Your Email"
-                className="bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors"
-                required
-              />
-            </div>
-            <textarea
-              placeholder="Your Message"
-              rows={6}
-              className="w-full bg-[#0f172a]/50 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors mb-6"
-              required
-            />
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              type="submit"
-              className="w-full bg-gradient-to-r from-indigo-500 to-purple-500 py-4 rounded-lg font-semibold hover:shadow-lg hover:shadow-indigo-500/50 transition-all flex items-center justify-center gap-2"
-            >
-              <Mail size={20} />
-              Send Message
-            </motion.button>
-          </motion.form>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <p className="text-gray-400 mb-6">Follow us on social media</p>
-            <div className="flex justify-center gap-6">
-              {[
-                { icon: Linkedin, href: "#" },
-                { icon: Github, href: "#" },
-                { icon: Instagram, href: "#" },
-              ].map((social, index) => (
-                <motion.a
-                  key={index}
-                  href={social.href}
-                  whileHover={{ scale: 1.2, rotate: 5 }}
-                  className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-white/10 rounded-full p-3 hover:border-indigo-500/50 transition-all"
-                >
-                  <social.icon size={24} />
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <ContactSection/>
 
       <footer className="border-t border-white/10 py-8 px-4 text-center text-gray-400">
         <p>© 2025 Vertex Technology. All Rights Reserved.</p>
