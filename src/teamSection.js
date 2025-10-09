@@ -120,10 +120,6 @@ export default function TeamSection() {
               transition={{ duration: 0.4 }}
               className="max-w-2xl text-center px-4"
             >
-              <h3 className="text-2xl font-bold mb-2">
-                {team[selectedIndex].name}
-              </h3>
-              <p className="text-indigo-400 mb-4">{team[selectedIndex].role}</p>
               <p className="text-gray-300">{team[selectedIndex].bio}</p>
             </motion.div>
           </AnimatePresence>
