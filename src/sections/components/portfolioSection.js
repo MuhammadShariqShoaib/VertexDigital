@@ -10,14 +10,21 @@ const portfolio = [
     description:
       "AI-powered car identification system that detects make, model, and variant from images. Features a 3D visualization of the detected car and uses deep learning to identify scratches and dents — available on web and mobile.",
     image:
-      "https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "/car.jpg",
   },
   {
     title: "DressCode Detection (Real-Time)",
     description:
       "An AI-based real-time dress code monitoring system using computer vision to detect compliance via live camera feeds. Instantly identifies violations and sends alerts to administrators.",
     image:
-      "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "camera.jpg",
+  },
+    {
+    title: "Blockchain Document Verification System",
+    description:
+      "Immutable verification of documents using blockchain — issue, sign, timestamp, and verify credentials with auditable proofs.",
+    image:
+      "doc.jpg",
   },
   {
     title: "QuickDispatch",
@@ -33,13 +40,7 @@ const portfolio = [
     image:
       "https://images.pexels.com/photos/3184460/pexels-photo-3184460.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
-  {
-    title: "Blockchain Document Verification System",
-    description:
-      "Immutable verification of documents using blockchain — issue, sign, timestamp, and verify credentials with auditable proofs.",
-    image:
-      "https://images.pexels.com/photos/5775850/pexels-photo-5775850.jpeg?auto=compress&cs=tinysrgb&w=600",
-  },
+
 
   
 ];
