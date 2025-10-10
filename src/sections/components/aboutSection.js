@@ -92,9 +92,9 @@ export default function AboutSection() {
             className="grid grid-cols-3 gap-4 sm:gap-6"
           >
             {[
-              { icon: Briefcase, value: "150+", label: "Projects" },
-              { icon: Users, value: "80+", label: "Clients" },
-              { icon: Calendar, value: "5+", label: "Years" },
+              { icon: Briefcase, value: "50+", label: "Projects" },
+              { icon: Users, value: "10+", label: "Clients" },
+              { icon: Calendar, value: "2+", label: "Years" },
             ].map((stat, index) => (
               <motion.div
                 key={index}
