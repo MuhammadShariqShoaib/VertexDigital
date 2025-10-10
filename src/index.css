@@ -17,6 +17,16 @@
   scrollbar-width: none;
 }
 
+/* Add this to your global CSS if not using a plugin */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
 
   body {
     font-family: 'Inter', sans-serif;
