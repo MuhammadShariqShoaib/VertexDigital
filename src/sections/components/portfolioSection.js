@@ -8,7 +8,7 @@ const portfolio = [
  {
     title: "AutoModel Insight",
     description:
-      "AI-powered car identification system that detects make, model, and variant from images. Features a 3D visualization of the detected car and uses deep learning to identify scratches and dents — available on web and mobile.",
+      "AI-powered car identification system that detects make, model, and variant from images. Features a 3D visualization of the detected car — available on web and mobile.",
     image:
       "/car.jpg",
   },
