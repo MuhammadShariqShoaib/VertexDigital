@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Instagram } from "lucide-react";
+import toast from "react-hot-toast";
 
 const fieldVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -38,15 +39,48 @@ export default function ContactSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            alert("Form submitted! (This is a demo)");
+            const formData = {
+              name: e.target.name.value,
+              email: e.target.email.value,
+              message: e.target.message.value,
+            };
+
+            try {
+              const response = await fetch(
+                "http://localhost:5000/api/contact",
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify(formData),
+                }
+              );
+
+              const data = await response.json();
+
+              if (response.ok) {
+                toast.success("Message Sent Successfully")
+                e.target.reset();
+              } else {
+                alert(`Error: ${data.error}`);
+              }
+            } catch (error) {
+              toast.error("Something went wrong. Please try again.")
+              console.error(error);
+            }
           }}
           className="relative bg-gradient-to-br from-indigo-500/10 to-purple-500/10 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-lg hover:shadow-indigo-500/20 transition-all"
         >
           <div className="grid md:grid-cols-2 gap-6 mb-6">
             {/* Name Field */}
-            <motion.div custom={0} variants={fieldVariants} className="relative">
+            <motion.div
+              custom={0}
+              variants={fieldVariants}
+              className="relative"
+            >
               <input
                 type="text"
                 id="name"
@@ -63,7 +97,11 @@ export default function ContactSection() {
             </motion.div>
 
             {/* Email Field */}
-            <motion.div custom={1} variants={fieldVariants} className="relative">
+            <motion.div
+              custom={1}
+              variants={fieldVariants}
+              className="relative"
+            >
               <input
                 type="email"
                 id="email"
@@ -81,7 +119,11 @@ export default function ContactSection() {
           </div>
 
           {/* Message Field */}
-          <motion.div custom={2} variants={fieldVariants} className="relative mb-6">
+          <motion.div
+            custom={2}
+            variants={fieldVariants}
+            className="relative mb-6"
+          >
             <textarea
               id="message"
               rows={6}

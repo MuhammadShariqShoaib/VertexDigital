@@ -2,23 +2,31 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 
+const testimonials = [
+  {
+    name: "Ayesha Khan",
+    feedback:
+      "Vertex Digital built our complete MERN stack eCommerce platform with a clean UI and fast performance. The entire development process was smooth and transparent.",
+  },
+  {
+    name: "Omar Sheikh",
+    feedback:
+      "Their team transformed our business idea into a fully functional web app within weeks. The responsiveness and modern design are exactly what we envisioned.",
+  },
+];
+
 export default function TestimonialsSection() {
   const [testimonials, setTestimonials] = useState([
-    {
-      name: "John Carter",
-      feedback:
-        "Vertex Technology transformed our vision into a world-class platform. Their dedication and creativity are unmatched!",
-    },
-    {
-      name: "Sophia Ahmed",
-      feedback:
-        "Their team built our mobile app flawlessly. The UI/UX and performance exceeded expectations. Highly recommended!",
-    },
-    {
-      name: "David Lee",
-      feedback:
-        "The professionalism, communication, and technical skills were excellent. Vertex is our go-to tech partner now.",
-    },
+{
+    name: "Ayesha Khan",
+    feedback:
+      "Vertex Digital built our complete MERN stack eCommerce platform with a clean UI and fast performance. The entire development process was smooth and transparent.",
+  },
+  {
+    name: "Omar Sheikh",
+    feedback:
+      "Their team transformed our business idea into a fully functional web app within weeks. The responsiveness and modern design are exactly what we envisioned.",
+  }
   ]);
 
   const [form, setForm] = useState({ name: "", feedback: "" });
@@ -70,45 +78,10 @@ export default function TestimonialsSection() {
           viewport={{ once: true }}
           className="text-gray-400 text-lg max-w-2xl mx-auto mb-12"
         >
-          Hear from businesses who trusted us to bring their ideas to life
+          Trusted by businesses for building modern MERN stack web applications
         </motion.p>
 
-        {/* Review Form */}
-        <motion.form
-          onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="max-w-xl mx-auto mb-16 p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm"
-        >
-          <h3 className="text-xl font-semibold text-indigo-400 mb-4">
-            Share Your Experience 💬
-          </h3>
-          <input
-            type="text"
-            placeholder="Your Name"
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="w-full mb-3 px-4 py-2 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          <textarea
-            placeholder="Your Feedback"
-            value={form.feedback}
-            onChange={(e) => setForm({ ...form, feedback: e.target.value })}
-            rows="4"
-            className="w-full mb-4 px-4 py-2 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          ></textarea>
-          <button
-            type="submit"
-            className="px-6 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-medium hover:opacity-90 transition"
-          >
-            Submit Review
-          </button>
-        </motion.form>
-
-        {/* Testimonials List */}
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-6">
           {testimonials.map((t, i) => (
             <motion.div
               key={i}
@@ -120,18 +93,16 @@ export default function TestimonialsSection() {
               className="p-6 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-white/10 backdrop-blur-sm text-left"
             >
               <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
+                {[...Array(5)].map((_, starIndex) => (
                   <Star
-                    key={i}
+                    key={starIndex}
                     size={18}
                     className="text-yellow-400 fill-yellow-400"
                   />
                 ))}
               </div>
               <p className="text-gray-300 mb-4 italic">“{t.feedback}”</p>
-              <div>
-                <div className="font-semibold text-indigo-400">{t.name}</div>
-              </div>
+              <div className="font-semibold text-indigo-400">{t.name}</div>
             </motion.div>
           ))}
         </div>

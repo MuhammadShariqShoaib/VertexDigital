@@ -21,6 +21,12 @@ const team = [
     bio: "Shariq builds seamless interfaces and ensures great user experiences.",
   },
   {
+    name: "Malik Anish",
+    role: "Senior DevOps & Cloud Engineer",
+    image: "Anish.jpg",
+    bio: "Anish specializes in cloud infrastructure, CI/CD pipelines, and scalable DevOps solutions.",
+  },
+  {
     name: "Sardar Noor",
     role: "DevOps Engineer",
     image: "sardar.jpg",
@@ -39,14 +45,13 @@ export default function TeamSection() {
     const scrollLeft = container.scrollLeft;
     const containerWidth = container.offsetWidth;
 
-    // Only for mobile
+    // Mobile only
     if (window.innerWidth < 768) {
       const newIndex = Math.round(scrollLeft / containerWidth);
       setSelectedIndex(newIndex % team.length);
     }
   };
 
-  // Mobile infinite scroll loop
   useEffect(() => {
     const container = scrollRef.current;
     if (!container || window.innerWidth >= 768) return;
@@ -83,33 +88,50 @@ export default function TeamSection() {
           </p>
         </motion.div>
 
-        {/* Team Row / Mobile Slider */}
+        {/* Mobile Slider */}
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto md:overflow-x-hidden snap-x snap-mandatory scrollbar-hide scroll-smooth md:justify-center md:gap-8"
+          className="flex md:hidden overflow-x-auto snap-x snap-mandatory scrollbar-hide scroll-smooth"
         >
           {team.map((member, index) => (
             <div
               key={index}
-              className="snap-center flex-shrink-0 w-full md:w-auto flex justify-center mb-6 md:mb-0"
+              className="snap-center flex-shrink-0 w-full flex justify-center mb-6"
             >
               <div className="text-center px-4">
-                <div className="relative mb-4 mx-auto w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-indigo-500/40">
+                <div className="relative mb-4 mx-auto w-36 h-36 rounded-full overflow-hidden border-4 border-indigo-500/40">
                   <img
                     src={member.image}
                     alt={member.name}
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <h3 className="text-lg md:text-xl font-bold">{member.name}</h3>
+                <h3 className="text-lg font-bold">{member.name}</h3>
                 <p className="text-indigo-400 text-sm">{member.role}</p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Mobile: Selected Member Bio */}
+        {/* Laptop / Desktop Grid */}
+        <div className="hidden md:grid grid-cols-2 lg:grid-cols-5 gap-8 justify-items-center">
+          {team.map((member, index) => (
+            <div key={index} className="text-center">
+              <div className="relative mb-4 mx-auto w-36 h-36 rounded-full overflow-hidden border-4 border-indigo-500/40">
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <h3 className="text-lg md:text-xl font-bold">{member.name}</h3>
+              <p className="text-indigo-400 text-sm">{member.role}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile Bio */}
         <div className="mt-8 flex justify-center md:hidden">
           <AnimatePresence mode="wait">
             <motion.div
