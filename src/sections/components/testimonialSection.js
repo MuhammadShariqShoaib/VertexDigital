@@ -3,22 +3,14 @@ import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    name: "John Carter",
-    role: "CEO, InnovateX",
+    name: "Ayesha Khan",
     feedback:
-      "Vertex Technology transformed our vision into a world-class platform. Their dedication and creativity are unmatched!",
+      "Vertex Digital built our complete MERN stack eCommerce platform with a clean UI and fast performance. The entire development process was smooth and transparent.",
   },
   {
-    name: "Sophia Ahmed",
-    role: "Founder, Foodify",
+    name: "Omar Sheikh",
     feedback:
-      "Their team built our mobile app flawlessly. The UI/UX and performance exceeded expectations. Highly recommended!",
-  },
-  {
-    name: "David Lee",
-    role: "CTO, FinSmart",
-    feedback:
-      "The professionalism, communication, and technical skills were excellent. Vertex is our go-to tech partner now.",
+      "Their team transformed our business idea into a fully functional web app within weeks. The responsiveness and modern design are exactly what we envisioned.",
   },
 ];
 
@@ -48,10 +40,10 @@ export default function TestimonialsSection() {
           viewport={{ once: true }}
           className="text-gray-400 text-lg max-w-2xl mx-auto mb-12"
         >
-          Hear from businesses who trusted us to bring their ideas to life
+          Trusted by businesses for building modern MERN stack web applications
         </motion.p>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-6">
           {testimonials.map((t, i) => (
             <motion.div
               key={i}
@@ -63,19 +55,16 @@ export default function TestimonialsSection() {
               className="p-6 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-white/10 backdrop-blur-sm text-left"
             >
               <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
+                {[...Array(5)].map((_, starIndex) => (
                   <Star
-                    key={i}
+                    key={starIndex}
                     size={18}
                     className="text-yellow-400 fill-yellow-400"
                   />
                 ))}
               </div>
               <p className="text-gray-300 mb-4 italic">“{t.feedback}”</p>
-              <div>
-                <div className="font-semibold text-indigo-400">{t.name}</div>
-                <div className="text-sm text-gray-500">{t.role}</div>
-              </div>
+              <div className="font-semibold text-indigo-400">{t.name}</div>
             </motion.div>
           ))}
         </div>
