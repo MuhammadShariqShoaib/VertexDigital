@@ -88,7 +88,8 @@ function App() {
 
       <ContactSection/>
 
-
+      <TestimonialsSection/>
+      
       <FloatingCTA/>
 
       <Footer/>

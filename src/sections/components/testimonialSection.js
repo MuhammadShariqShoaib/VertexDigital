@@ -17,21 +17,16 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const [testimonials, setTestimonials] = useState([
-    {
-      name: "John Carter",
-      feedback:
-        "Vertex Technology transformed our vision into a world-class platform. Their dedication and creativity are unmatched!",
-    },
-    {
-      name: "Sophia Ahmed",
-      feedback:
-        "Their team built our mobile app flawlessly. The UI/UX and performance exceeded expectations. Highly recommended!",
-    },
-    {
-      name: "David Lee",
-      feedback:
-        "The professionalism, communication, and technical skills were excellent. Vertex is our go-to tech partner now.",
-    },
+{
+    name: "Ayesha Khan",
+    feedback:
+      "Vertex Digital built our complete MERN stack eCommerce platform with a clean UI and fast performance. The entire development process was smooth and transparent.",
+  },
+  {
+    name: "Omar Sheikh",
+    feedback:
+      "Their team transformed our business idea into a fully functional web app within weeks. The responsiveness and modern design are exactly what we envisioned.",
+  }
   ]);
 
   const [form, setForm] = useState({ name: "", feedback: "" });
