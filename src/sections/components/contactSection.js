@@ -164,9 +164,9 @@ export default function ContactSection() {
           <p className="text-gray-400 mb-6">Follow us on social media</p>
           <div className="flex justify-center gap-6">
             {[
-              { icon: Linkedin, href: "#" },
-              { icon: Github, href: "#" },
-              { icon: Instagram, href: "#" },
+              // { icon: Linkedin, href: "#" },
+              // { icon: Github, href: "#" },
+              { icon: Instagram, href: "https://www.instagram.com/buildwithus.dev/" },
             ].map((social, index) => (
               <motion.a
                 key={index}

@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 
@@ -15,6 +16,48 @@ const testimonials = [
 ];
 
 export default function TestimonialsSection() {
+  const [testimonials, setTestimonials] = useState([
+    {
+      name: "John Carter",
+      feedback:
+        "Vertex Technology transformed our vision into a world-class platform. Their dedication and creativity are unmatched!",
+    },
+    {
+      name: "Sophia Ahmed",
+      feedback:
+        "Their team built our mobile app flawlessly. The UI/UX and performance exceeded expectations. Highly recommended!",
+    },
+    {
+      name: "David Lee",
+      feedback:
+        "The professionalism, communication, and technical skills were excellent. Vertex is our go-to tech partner now.",
+    },
+  ]);
+
+  const [form, setForm] = useState({ name: "", feedback: "" });
+
+  // Load from localStorage
+  useEffect(() => {
+    const stored = localStorage.getItem("testimonials");
+    if (stored) {
+      setTestimonials(JSON.parse(stored));
+    }
+  }, []);
+
+  // Save to localStorage whenever testimonials update
+  useEffect(() => {
+    localStorage.setItem("testimonials", JSON.stringify(testimonials));
+  }, [testimonials]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.feedback.trim()) return;
+
+    const newReview = { name: form.name.trim(), feedback: form.feedback.trim() };
+    setTestimonials([newReview, ...testimonials]);
+    setForm({ name: "", feedback: "" });
+  };
+
   return (
     <section
       id="testimonials"
@@ -49,7 +92,7 @@ export default function TestimonialsSection() {
               key={i}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
               viewport={{ once: true }}
               whileHover={{ scale: 1.05 }}
               className="p-6 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-white/10 backdrop-blur-sm text-left"

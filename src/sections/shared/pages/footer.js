@@ -14,7 +14,7 @@ export default function Footer() {
         <p>© 2025 Vertex Technology. All Rights Reserved.</p>
 
         <div className="flex justify-center space-x-6">
-          <a
+          {/* <a
             href="https://github.com"
             target="_blank"
             rel="noopener noreferrer"
@@ -29,15 +29,15 @@ export default function Footer() {
             className="hover:text-indigo-400 transition-colors"
           >
             <Linkedin size={20} />
-          </a>
-          <a
-            href="https://twitter.com"
+          </a> */}
+          {/* <a
+            href="https://www.instagram.com/buildwithus.dev/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-indigo-400 transition-colors"
-          >
-            <Twitter size={20} />
-          </a>
+          > */}
+            {/* <Twitter size={20} /> */}
+          {/* </a> */}
         </div>
       </div>
     </motion.footer>

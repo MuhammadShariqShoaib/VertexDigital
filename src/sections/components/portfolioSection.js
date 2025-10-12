@@ -5,43 +5,46 @@ import { ArrowRight } from "lucide-react";
 
 // Example data (replace with your real portfolio projects)
 const portfolio = [
+ {
+    title: "AutoModel Insight",
+    description:
+      "AI-powered car identification system that detects make, model, and variant from images. Features a 3D visualization of the detected car — available on web and mobile.",
+    image:
+      "/car.jpg",
+  },
+  {
+    title: "DressCode Detection (Real-Time)",
+    description:
+      "An AI-based real-time dress code monitoring system using computer vision to detect compliance via live camera feeds. Instantly identifies violations and sends alerts to administrators.",
+    image:
+      "camera.jpg",
+  },
     {
-      title: "E-Commerce Platform",
-      description: "Modern shopping experience with real-time inventory",
-      image:
-        "https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=600",
-    },
-    {
-      title: "Healthcare App",
-      description: "Patient management system with telemedicine features",
-      image:
-        "https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=600",
-    },
-    {
-      title: "Financial Dashboard",
-      description: "Real-time analytics and reporting for fintech",
-      image:
-        "https://images.pexels.com/photos/7567443/pexels-photo-7567443.jpeg?auto=compress&cs=tinysrgb&w=600",
-    },
-    {
-      title: "Social Media Platform",
-      description: "Connect and engage with modern social features",
-      image:
-        "https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg?auto=compress&cs=tinysrgb&w=600",
-    },
-    {
-      title: "Learning Management",
-      description: "Interactive education platform with live classes",
-      image:
-        "https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=600",
-    },
-    {
-      title: "Real Estate Portal",
-      description: "Property listings with virtual tours and AI matching",
-      image:
-        "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=600",
-    },
-  ];
+    title: "Blockchain Document Verification System",
+    description:
+      "Immutable verification of documents using blockchain — issue, sign, timestamp, and verify credentials with auditable proofs.",
+    image:
+      "doc.jpg",
+  },
+  {
+    title: "QuickDispatch",
+    description:
+      "End-to-end dispatch app: load assignments, route optimization, driver app, and live tracking.",
+    image:
+      "https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=600",
+  },
+  {
+    title: "Pinion Partners",
+    description:
+      "Global press-release and multimedia distribution — combining paid + earned media to deliver measurable results. Trusted by PR, investor relations, public policy, and marketing professionals for secure, precise outreach and reliable reach.",
+    image:
+      "https://images.pexels.com/photos/3184460/pexels-photo-3184460.jpeg?auto=compress&cs=tinysrgb&w=600",
+  },
+
+
+  
+];
+
 
 export default function PortfolioSection() {
   return (

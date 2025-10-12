@@ -84,9 +84,10 @@ function App() {
 
       <TeamSection/>
 
+      {/* <TestimonialsSection/> */}
+
       <ContactSection/>
 
-      <TestimonialsSection/>
 
       <FloatingCTA/>
 
