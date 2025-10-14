@@ -1,0 +1,46 @@
+name: Deploy Frontend to EC2
+
+on:
+  push:
+    branches:
+      - main   # ya dev, jis branch se deploy karni ho
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.8.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_KEY }}
+
+      - name: Deploy Frontend to EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            set -e
+            echo "🔄 Navigating to project directory..."
+            cd ~/VertexDigital
+
+            echo "📦 Pulling latest code..."
+            git pull origin main
+
+            echo "🧹 Cleaning old Docker containers and images..."
+            docker stop vertex-frontend || true
+            docker rm vertex-frontend || true
+            docker rmi vertexdigital-frontend || true
+
+            echo "⚙️ Building new Docker image..."
+            docker build -t vertexdigital-frontend .
+
+            echo "🚀 Running new container on port 3000..."
+            docker run -d --restart=always -p 3000:3000 --name vertex-frontend vertexdigital-frontend
+
+            echo "🔁 Reloading Nginx to apply reverse proxy..."
+            sudo nginx -t && sudo systemctl reload nginx
+
+            echo "✅ Deployment complete! Frontend is live on port 3000."
+          EOF
