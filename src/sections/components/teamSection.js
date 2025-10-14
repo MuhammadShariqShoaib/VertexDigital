@@ -6,7 +6,7 @@ const team = [
     name: "Muhammad Sami",
     role: "CEO & Founder",
     image: "/sami.png",
-    bio: "Sami crafts beautiful, intuitive designs loved by users.",
+    // bio: "Sami crafts beautiful, intuitive designs loved by users.",
   },
   {
     name: "Muhammad Adeel Sarwar",

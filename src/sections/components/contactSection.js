@@ -166,7 +166,7 @@ export default function ContactSection() {
             {[
               // { icon: Linkedin, href: "#" },
               // { icon: Github, href: "#" },
-              { icon: Instagram, href: "https://www.instagram.com/buildwithus.dev/" },
+              { icon: Instagram, href: "https://www.instagram.com/vertexdigitalpk?igsh=bGQ1YjBuOWdiY3F5&utm_source=qr" },
             ].map((social, index) => (
               <motion.a
                 key={index}
