@@ -25,6 +25,10 @@ jobs:
             echo "🔄 Navigating to project directory..."
             cd ~/VertexDigital
 
+            echo "🧹 Cleaning old files..."
+            git reset --hard
+            git clean -fd
+
             echo "📦 Pulling latest code..."
             git pull origin main
 
