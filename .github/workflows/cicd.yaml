@@ -3,7 +3,7 @@ name: Deploy Frontend to EC2
 on:
   push:
     branches:
-      - main   # ya dev, jis branch se deploy karn
+      - main   # ya dev, jis branch se deploy karni
 
 jobs:
   deploy:
