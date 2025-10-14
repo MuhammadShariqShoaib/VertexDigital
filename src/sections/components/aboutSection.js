@@ -45,7 +45,7 @@ export default function AboutSection() {
               transition={{ duration: 0.8, delay: 0.1 }}
               className="text-gray-300 text-base sm:text-lg md:text-xl mb-4"
             >
-              Vertex Technology is a creative software agency specializing in
+              Vertex Technology is a creative software house specializing in
               web, mobile, and digital product development. We help businesses
               grow with scalable technology solutions and beautiful design.
             </motion.p>
@@ -89,12 +89,12 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="grid grid-cols-3 gap-4 sm:gap-6"
+            className="grid grid-cols-2 gap-4 sm:gap-6"
           >
             {[
               { icon: Briefcase, value: "50+", label: "Projects" },
               { icon: Users, value: "10+", label: "Clients" },
-              { icon: Calendar, value: "2+", label: "Years" },
+              // { icon: Calendar, value: "2+", label: "Years" },
             ].map((stat, index) => (
               <motion.div
                 key={index}
